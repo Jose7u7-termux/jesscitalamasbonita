@@ -1,0 +1,208 @@
+  *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      width:100%;
+      height:100vh;
+      overflow:hidden;
+      background:linear-gradient(to top,#0f2027,#203a43,#2c5364);
+      display:flex;
+      justify-content:center;
+      align-items:flex-end;
+      font-family:Arial, sans-serif;
+      position:relative;
+    }
+
+    .scene{
+      position:relative;
+      width:100%;
+      height:100%;
+    }
+
+    /* SUELO */
+    .ground{
+      position:absolute;
+      bottom:0;
+      width:100%;
+      height:120px;
+      background:#1d4d2f;
+      z-index:1;
+    }
+
+    /* TRONCO */
+    .tree{
+      position:absolute;
+      bottom:100px;
+      left:50%;
+      transform:translateX(-50%);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+    }
+
+    .trunk{
+      width:45px;
+      height:0;
+      background:#5b3a29;
+      border-radius:20px;
+      animation:growTrunk 3s ease forwards;
+      position:relative;
+      z-index:3;
+    }
+
+    @keyframes growTrunk{
+      to{
+        height:310px;
+      }
+    }
+
+    /* COPA */
+    .leaves{
+      position:absolute;
+      bottom:330px;
+      width:0;
+      height:0;
+      opacity:0;
+      animation:growLeaves 2s ease forwards;
+      animation-delay:2.8s;
+      z-index:6;
+    }
+
+    .leaf-top{
+      position:absolute;
+      border-radius:50%;
+      background:#2ecc71;
+      box-shadow:0 0 25px rgba(46,204,113,.5);
+    }
+
+    .leaf1{
+      width:180px;
+      height:180px;
+      left:-90px;
+      top:-40px;
+    }
+
+    .leaf2{
+      width:140px;
+      height:140px;
+      left:-130px;
+      top:40px;
+    }
+
+    .leaf3{
+      width:140px;
+      height:140px;
+      left:-10px;
+      top:40px;
+    }
+
+    .leaf4{
+      width:120px;
+      height:120px;
+      left:-60px;
+      top:90px;
+    }
+
+    @keyframes growLeaves{
+      from{
+        transform:scale(0);
+        opacity:0;
+      }
+      to{
+        transform:scale(1);
+        opacity:1;
+      }
+    }
+
+    /* HOJAS CAYENDO */
+.falling-leaf{
+  position:absolute;
+  width:30px;
+  height:30px;
+  background:#6ddf6d;
+  border-radius:0 100% 0 100%;
+  cursor:pointer;
+  z-index:10;
+
+  animation-name:fall;
+  animation-timing-function:linear;
+  animation-fill-mode:forwards;
+
+  transition:transform .3s;
+  cursor:grab;
+user-select:none;
+}
+
+    .falling-leaf:hover{
+      transform:rotate(45deg) scale(1.3);
+    }
+
+    .falling-leaf span{
+      position:absolute;
+      top:-55px;
+      left:-60px;
+      width:150px;
+      background:rgba(0,0,0,.75);
+      color:white;
+      padding:8px 12px;
+      border-radius:12px;
+      font-size:13px;
+      opacity:0;
+      pointer-events:none;
+      transition:.3s;
+      text-align:center;
+    }
+
+    .falling-leaf:hover span{
+      opacity:1;
+      top:-70px;
+    }
+
+@keyframes fall{
+
+  from{
+    top:-100px;
+    transform:rotate(0deg);
+  }
+
+  to{
+    top:calc(100vh - 150px);
+    transform:rotate(360deg);
+  }
+
+}
+
+    /* LUNA */
+    .moon{
+      position:absolute;
+      top:70px;
+      right:90px;
+      width:120px;
+      height:120px;
+      border-radius:50%;
+      background:white;
+      box-shadow:0 0 50px white;
+      opacity:.9;
+    }
+
+    /* ESTRELLAS */
+    .star{
+      position:absolute;
+      width:3px;
+      height:3px;
+      background:white;
+      border-radius:50%;
+      animation:twinkle 2s infinite alternate;
+    }
+
+    @keyframes twinkle{
+      from{
+        opacity:.2;
+      }
+      to{
+        opacity:1;
+      }
+    }
